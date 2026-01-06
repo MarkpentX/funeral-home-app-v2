@@ -1,0 +1,92 @@
+---
+const {img, title, description} = Astro.props;
+---
+
+<article>
+    <img src={img} alt="advantages-icon">
+    <h4>{title}</h4>
+    <p>{description}</p>
+</article>
+
+<style>
+    article{
+        background-color: #FFF;
+        padding: 24px;
+        margin-block-end: 56px;
+
+        img{
+            width: 50px;
+            height: 50px;
+        }
+
+        h4{
+            color: #204060;
+            margin-block: 10px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 520;
+            font-size: 1.125rem;
+        }
+
+        p{
+            color: #627384;
+            margin-block-end: 0;
+        }
+    }
+
+    @media (max-width: 768px) {
+        article {
+            padding: 20px;
+            margin-block-end: 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+            }
+        }
+
+        img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            font-size: 1.2rem;
+            margin-block: 10px 15px;
+            color: #204060;
+            font-weight: 600;
+        }
+
+        p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #627384;
+        }
+    }
+
+    @media (max-width: 480px) {
+        article {
+            padding: 18px 16px;
+        }
+
+        img {
+            width: 50px;
+            height: 50px;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+        }
+
+        p {
+            font-size: 0.9rem;
+        }
+    }
+</style>

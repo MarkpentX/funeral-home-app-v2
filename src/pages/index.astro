@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import WhyUs from "../components/WhyUs.astro";
+import Hero from "../components/Hero.astro";
+import StagesWork from "../components/StagesWork.astro";
+import HaveQuestions from "../components/HaveQuestions.astro";
+import ExactlyToUs from "../components/ExactlyToUs.astro";
+import FeaturedMonuments from "../components/FeaturedMonuments.jsx";
+import OurWorks from "../components/OurWorks.jsx";
+---
+
+<BaseLayout>
+	<main>
+		<Hero/>
+		<OurWorks client:load/>
+		<FeaturedMonuments client:load />
+		<WhyUs/>
+		<StagesWork/>
+		<ExactlyToUs/>
+		<HaveQuestions/>
+	</main>
+</BaseLayout>

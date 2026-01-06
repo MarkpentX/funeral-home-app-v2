@@ -1,0 +1,10 @@
+---
+import WorksGallery from '../components/WorksGallery.jsx';
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+export const prerender = false;
+---
+
+<BaseLayout>
+    <WorksGallery client:only="react" />
+</BaseLayout>

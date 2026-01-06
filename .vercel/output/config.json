@@ -1,0 +1,91 @@
+{
+	"version": 3,
+	"routes": [
+		{
+			"handle": "filesystem"
+		},
+		{
+			"src": "^/_astro/(.*)$",
+			"headers": {
+				"cache-control": "public, max-age=31536000, immutable"
+			},
+			"continue": true
+		},
+		{
+			"src": "^/_server-islands/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/_image/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/about-us/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/beautiful-monuments/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/grave-fence-sizes/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/grave-lamp/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/grave-without-monument/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/mansur-granite/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/memorial-layout/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/modern-monuments/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/monument-parts/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/articles/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/contacts/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/monuments/([^/]+?)/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/monuments/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/reviews/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/services/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/works/?$",
+			"dest": "_render"
+		},
+		{
+			"src": "^/$",
+			"dest": "_render"
+		}
+	]
+}

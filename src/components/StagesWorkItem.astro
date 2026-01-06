@@ -1,0 +1,92 @@
+---
+const {number, title, description, img} = Astro.props;
+---
+
+<article>
+    <span>{number}</span>
+    <h4>{title}</h4>
+    <p>{description}</p>
+    <img src={img} alt="stage-icon">
+</article>
+
+<style>
+    article{
+        display: flex;
+        position: relative;
+        padding-top: 40px;
+        flex-direction: column;
+        text-align: center;
+        background-color: #F1F9FF;
+    }
+
+    h4{
+        padding-inline: 30px;
+        font-size: 20px;
+        font-weight: 700;
+        margin-block-end: 30px;
+        color: #003c5a;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    p{
+        padding-inline: 30px;
+        margin: 0;
+        color: #313131;
+        line-height: 1.4;
+        font-size: 14px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    span{
+        position: absolute;
+        top: -18px;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 30px;
+        font-weight: 600;
+        color: #026cb9;
+        border-radius: 100%;
+        width: 60px;
+        height: 60px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    img{
+        max-width: 240px;
+        max-height: 143px;
+        margin-top: auto;
+        align-self: center;
+    }
+
+    @media (max-width: 768px) {
+        article {
+            padding-top: 30px;
+            padding-bottom: 20px;
+        }
+
+        h4 {
+            padding-inline: 20px;
+            font-size: 18px;
+            margin-block-end: 15px;
+        }
+
+        p {
+            padding-inline: 20px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        span {
+            top: -15px;
+            font-size: 24px;
+            width: 50px;
+            height: 50px;
+        }
+
+        img {
+            max-width: 200px;
+            max-height: 120px;
+            margin-top: 20px;
+        }
+    }
+</style>

@@ -1,0 +1,131 @@
+---
+const advantages = [
+    {
+        title: "Премиальный гранит",
+        description: "Итальянский и карельский гранит высшего сорта, только ручная обработка",
+        img: "/imgs/quality.svg"
+    },
+    {
+        title: "Штатные мастера",
+        description: "Скульпторы и художники с дипломами, никаких шаблонщиков",
+        img: "/imgs/certified2.svg"
+    },
+    {
+        title: "Полный контроль",
+        description: "Личный куратор и фотоотчёты на каждом этапе изготовления",
+        img: "/imgs/check.svg"
+    },
+    {
+        title: "Доверие и репутация",
+        description: "Официальные благодарности от администраций кладбищ СПб и Ленинградской области",
+        img: "/imgs/reputation.svg"
+    }
+];
+---
+
+<section>
+    <h2>Почему стоит обратиться  именно к нам</h2>
+
+    <div class="advantagesContainer">
+            {advantages.map(item => (
+                    <article class="advantagesItem">
+                        <img src={item.img} alt="advantages-icon">
+                        <h4>{item.title}</h4>
+                        <p>{item.description}</p>
+                    </article>
+            ))}
+    </div>
+</section>
+
+<style>
+    section{
+        max-width: 1400px;
+        margin-inline: auto;
+
+        h2{
+            text-align: center;
+            font-size: 2rem;
+            color: #003C5A;
+            text-transform: uppercase;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+    }
+
+    .advantagesContainer{
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        margin-block-end: 60px;
+    }
+
+    .advantagesItem{
+        background-color: #dceffd;
+        max-width: 300px;
+        padding: 20px;
+        border-radius: 15px;
+
+        img{
+            width: 56px;
+            height: 56px;
+        }
+
+        h4{
+            margin-block: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            color: #003C5A;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        p{
+            margin-block: 0;
+            font-size: 14px;
+            color: #003C5A;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 550;
+        }
+    }
+
+    @media (max-width: 768px) {
+        section {
+            padding: 20px;
+
+            h2 {
+                font-size: 1.5rem;
+                margin-bottom: 20px;
+            }
+        }
+
+        .advantagesContainer {
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-block-end: 30px;
+        }
+
+        .advantagesItem {
+            max-width: 100%;
+            padding: 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+
+            img {
+                width: 48px;
+                height: 48px;
+                margin-bottom: 10px;
+            }
+
+            h4 {
+                font-size: 15px;
+                margin-block: 5px;
+            }
+
+            p {
+                font-size: 13px;
+                line-height: 1.4;
+            }
+        }
+    }
+</style>

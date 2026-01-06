@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+export const prerender = false;
+
+import MonumentConfig from "../../components/MonumentConfig.jsx";
+const { id } = Astro.params;
+
+---
+<BaseLayout>
+    <MonumentConfig client:only="react" id={id} />
+</BaseLayout>

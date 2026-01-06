@@ -1,0 +1,29 @@
+.detailButton {
+    margin: 0 20px 24px;
+    background-color: #B84444;
+    color: #ffffff;
+    border: none;
+    padding: 14px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    display: block;
+    text-decoration: none;
+}
+
+.detailButton:hover {
+    background-color: #d43d3d;
+}
+
+/* Адаптивные изменения (точно как у оригинальной кнопки в Monuments) */
+@media (max-width: 480px) {
+    .detailButton {
+        margin: 0 15px 18px;
+        padding: 12px 15px;
+        font-size: 15px;
+    }
+}

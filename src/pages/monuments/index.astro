@@ -1,0 +1,119 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MonumentsList from "../../components/MonumentsList";
+
+const categories = [
+    {name: "Прямоугольные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat1.png.webp"},
+    {name: "Памятники эконом класса", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat2.png.webp"},
+    {name: "Семейные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat4.png.webp"},
+    {name: "Фигурные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat3.png.webp"},
+    {name: "Мусульманские памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2021/04/pamyatnik2.jpg.webp"},
+    {name: "Карельский гранит", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2021/02/skol-2-1.jpg.webp"}
+]
+---
+
+<BaseLayout>
+    <section class="catalog">
+        <h2>Каталог</h2>
+
+        <ul class="categories">
+            {categories.map(item => (
+                    <li class="category-item">
+                        <a href={`/monuments/monuments-list/${item.name}`}>
+                            <img src={item.img} alt={item.name}>
+                            <h4>{item.name}</h4>
+                        </a>
+                    </li>
+            ))}
+        </ul>
+    </section>
+</BaseLayout>
+
+<style>
+    .catalog{
+        max-width: 1400px;
+        margin-inline: auto;
+
+        h2{
+            margin: 0 0 30px;
+            color: #003C5A;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 32px;
+        }
+    }
+
+    .categories{
+        padding-inline-start: 0;
+        list-style: none;
+        display: grid;
+        grid-template-columns: repeat(3, 300px);
+        gap: 20px;
+        justify-content: start; /* Выравнивание по левому краю, как в оригинальной версии */
+    }
+
+    .category-item{
+        justify-self: start; /* Карточки прижаты к левому краю каждой колонки */
+
+        a{
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center; /* Изображение и текст по центру внутри карточки */
+        }
+
+        img {
+            width: 270px;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        h4{
+            color: black;
+            margin-block-start: 15px;
+            font-size: 25px;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            line-height: 30px;
+            max-width: 270px; /* Чтобы текст не уходил за пределы изображения */
+            text-align: center;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .catalog {
+            padding-inline: 15px;
+
+            h2 {
+                font-size: 24px;
+                margin-bottom: 20px;
+                text-align: center;
+            }
+        }
+
+        .categories {
+            grid-template-columns: 1fr;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .category-item {
+            justify-self: center;
+
+            img {
+                width: 280px;
+                height: 230px;
+                object-fit: cover;
+            }
+
+            h4 {
+                max-width: 100%;
+                font-size: 20px;
+                line-height: 24px;
+                margin-top: 15px;
+            }
+        }
+    }
+</style>

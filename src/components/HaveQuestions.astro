@@ -1,0 +1,141 @@
+---
+
+---
+
+<section>
+    <img class="womanPng" src="https://granit-pamyati.ru/local/templates/granit/app/img/woman.png" alt="woman-png">
+
+    <article>
+        <h2>Остались вопросы?</h2>
+        <p>Свяжитесь с нами, мы ответим на ваши  <br> и поможем вам с выбором памятника</p>
+
+        <div class="buttons">
+            <a href="tel:+79137291914">
+                <img src="https://granit-pamyati.ru/local/templates/granit/app/img/icon_phone_quiz_h.svg" alt="phone-icon">
+                Записаться <br> на консультацию
+            </a>
+
+            <a href="https://t.me/requiemingranite">
+                <img src="/imgs/telegram.svg" alt="telegramm-icon">
+                Задать вопрос <br> в мессенджер
+            </a>
+        </div>
+    </article>
+
+    <img class="phoneHandPng" src="https://granit-pamyati.ru/local/templates/granit/app/img/phone-hand.png" alt="phone-hand-png">
+</section>
+
+<style>
+    section{
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        max-width: 1800px;
+        margin-block: 120px;
+    }
+
+    article{
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+        background-image: url("/imgs/background.jpg");
+        width: 100%;
+        min-height: 480px;
+        margin-inline: 20px;
+        //margin-inline: auto;
+
+        h2{
+            color: #003C5A;
+            font-size: 40px;
+            font-family: 'Montserrat', sans-serif;
+            margin-block-end: 8px;
+        }
+
+        p{
+            color: #003c5a;
+            font-size: 16px;
+            line-height: 1.4;
+            margin-block-end: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+    }
+
+    a{
+        display: flex;
+        align-items: center;
+        background-color: white;
+        border-radius: 60px;
+        padding-block: 16px;
+        padding-inline: 40px;
+        gap: 10px;
+        text-decoration: none;
+        font-size: 18px;
+        color: #026cb9;
+        font-family: 'Montserrat', sans-serif;
+
+        img{
+            width: 44px;
+            height: 44px;
+        }
+    }
+
+    .buttons{
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    @media (max-width: 768px) {
+        section {
+            flex-direction: column;
+            margin-block-start: 60px;
+            margin-block-end: 0;
+            padding: 20px;
+        }
+
+        .womanPng, .phoneHandPng {
+            display: none;
+        }
+
+        article {
+            min-height: auto;
+            padding: 30px 20px;
+            margin-inline: 0;
+            background-size: cover;
+            background-position: center;
+
+            h2 {
+                font-size: 24px;
+                margin-block-end: 15px;
+            }
+
+            p {
+                font-size: 16px;
+                margin-block-end: 25px;
+                line-height: 1.5;
+            }
+        }
+
+        .buttons {
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        a {
+            padding-block: 14px;
+            padding-inline: 25px;
+            font-size: 16px;
+            width: 100%;
+            max-width: 300px;
+            justify-content: center;
+            text-align: left;
+
+            img {
+                width: 36px;
+                height: 36px;
+            }
+        }
+    }
+</style>

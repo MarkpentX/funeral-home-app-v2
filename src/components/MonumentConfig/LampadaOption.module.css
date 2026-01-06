@@ -1,0 +1,98 @@
+.container {
+    background-color: #ebebeb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.container summary {
+    font-size: 20px;
+    color: #003C5A;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.content {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: center;
+}
+
+.image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 6px;
+    margin-inline-start: 64px;
+    background: white;
+}
+
+.info {
+    display: flex;
+    flex-direction: column;
+    margin-inline-start: 100px;
+    gap: 20px;
+}
+
+.priceText {
+    font-size: 18px;
+    color: #003C5A;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+}
+
+.addButton {
+    align-self: flex-start;
+    padding: 12px 28px;
+    font-size: 15px;
+    color: white;
+    background-color: #003c5a;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.addButton:hover {
+    background-color: #002b40;
+}
+
+@media (max-width: 768px) {
+    .container summary {
+        font-size: 18px;
+        padding: 12px 15px;
+    }
+
+    .content {
+        padding: 15px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .image {
+        width: 180px;
+        height: 180px;
+        margin-inline: auto;
+    }
+
+    .info {
+        margin-inline-start: 0;
+        align-items: center;
+    }
+
+    .priceText {
+        font-size: 16px;
+    }
+
+    .addButton {
+        align-self: center;
+        width: 100%;
+        max-width: 300px;
+        padding: 12px;
+        font-size: 15px;
+    }
+}

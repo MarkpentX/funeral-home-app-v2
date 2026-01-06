@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import MonumentsList from "../../components/MonumentsList";
+
+export const prerender = false;
+
+---
+
+<BaseLayout>
+    <MonumentsList client:only="react" />
+</BaseLayout>

@@ -1,0 +1,233 @@
+---
+import Navigation from "./Navigation.astro";
+import CalloutButton from "./CalloutButton.jsx";
+---
+
+<footer>
+    <a href="/" class="logo-title-area footer-logo-area">
+        <h2 class="footer-logo">"Реквием в граните"</h2>
+    </a>
+
+    <p>Изготовление, установка и благоустройство <br>
+        памятников из гранита и мрамора в Липецк, Тамбов, Ярославль, Рязань, Калуга, Казань, Волгоград </p>
+
+    <div class="footer-contacts">
+        <a href="tel:+79137291914" class="contact-item primary-contact">
+            <img src="/imgs/phone.svg" alt="Телефон">
+            +7 913 729 1914
+        </a>
+
+        <a href="https://t.me/requiemingranite" class="contact-item secondary-contact">
+            <img src="/imgs/telegram.svg" alt="Telegram">
+            @requiemingranite
+        </a>
+
+        <a href="https://max.ru/u/f9LHodD0cOKexN6-CDlBfv_GcheNdVknPoYNrsyLf-bOhl3zJ5CVDquXX7A" class="contact-item secondary-contact">
+            <img src="/imgs/max.png" alt="Max">
+            Max
+        </a>
+    </div>
+</footer>
+
+<style>
+    /* ************************************** */
+    /* СТИЛИ FOOTER */
+    /* ************************************** */
+    footer {
+        display: flex;
+        justify-content: center;
+        gap: 50px;
+        background-color: #f3f3f3;
+        padding-block: 40px;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer-logo-area {
+        text-decoration: none;
+        align-self: center;
+        justify-self: center;
+        margin: 0;
+    }
+
+    .footer-logo {
+        font-size: 2.5rem;
+        color: #003C5A;
+        font-weight: 800;
+        margin: 0;
+    }
+
+    footer p {
+        color: #003C5A;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.3rem;
+        margin: 0;
+        align-self: center;
+    }
+
+    /* ************************************** */
+    /* КОНТАКТЫ В ФУТЕРЕ */
+    /* ************************************** */
+    .footer-contacts {
+        display: flex;
+        flex-direction: column;
+        gap: 12px; /* Чуть больше расстояния между строками */
+        align-items: flex-start;
+    }
+
+    .contact-item {
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 12px; /* Увеличенный отступ между иконкой и текстом */
+        font-family: 'Montserrat', sans-serif;
+        transition: color 0.3s ease;
+    }
+
+    .contact-item:hover {
+        color: #026cb9;
+    }
+
+    /* Основной контакт — телефон */
+    .primary-contact {
+        color: #003c5a;
+        font-size: 20px;
+        font-weight: 700;
+    }
+
+    .primary-contact img {
+        width: 28px;
+        height: 28px;
+    }
+
+    /* Второстепенные контакты — Telegram и Max */
+    .secondary-contact {
+        color: #000000;
+        font-size: 17px; /* Соответствует header */
+        font-weight: 600;
+    }
+
+    .secondary-contact img {
+        width: 24px; /* Соответствует header */
+        height: 24px;
+    }
+
+    .secondary-contact:hover {
+        color: #026cb9;
+    }
+
+    /* ************************************** */
+    /* АДАПТИВНОСТЬ ДЛЯ ФУТЕРА */
+    /* ************************************** */
+    @media (max-width: 768px) {
+        footer {
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            padding: 40px 20px;
+            background: linear-gradient(135deg, #f9f9f9 0%, #f0f0f0 100%);
+        }
+
+        .footer-logo-area {
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin: 0 0 30px 0;
+            color: #003C5A;
+            max-width: 320px;
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .footer-contacts {
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .contact-item {
+            width: 100%;
+            padding: 12px 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .primary-contact {
+            font-size: 18px;
+            color: #026cb9;
+        }
+
+        .primary-contact img {
+            width: 26px;
+            height: 26px;
+        }
+
+        .secondary-contact {
+            font-size: 17px; /* Оставляем крупнее и на мобильных */
+        }
+
+        .secondary-contact img {
+            width: 24px;
+            height: 24px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        footer {
+            padding: 35px 15px;
+            gap: 25px;
+        }
+
+        .footer-logo {
+            font-size: 1.6rem;
+        }
+
+        footer p {
+            font-size: 14px;
+            padding: 10px;
+            max-width: 280px;
+        }
+
+        .footer-contacts {
+            max-width: 280px;
+        }
+
+        .contact-item {
+            padding: 10px 15px;
+            gap: 10px;
+        }
+
+        .primary-contact {
+            font-size: 17px;
+        }
+
+        .primary-contact img {
+            width: 24px;
+            height: 24px;
+        }
+
+        .secondary-contact {
+            font-size: 16px;
+        }
+
+        .secondary-contact img {
+            width: 22px;
+            height: 22px;
+        }
+    }
+</style>

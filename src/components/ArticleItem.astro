@@ -1,0 +1,140 @@
+---
+const { picture, title, name } = Astro.props;
+---
+
+<article onclick={`window.location.href='/articles/${name}'`}>
+    <img src={picture} alt="article-icon">
+
+    <div class="cardContent">
+        <p>{title}</p>
+        <a href={`/articles/${name}`}>Читать статью</a>
+    </div>
+
+</article>
+
+<style>
+    article{
+        max-width: 327px;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+
+        img{
+            border-radius: 15px 15px 0 0;
+        }
+    }
+
+    .cardContent{
+        background-color: #961E00;
+        padding: 20px;
+        border-radius: 0 0 15px 15px;
+
+        p{
+            color: #fff;
+            font-size: 20px;
+            line-height: 24px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-block-start: 0;
+            margin-block-end: 15px;
+        }
+
+        a{
+            color: #ded671;
+            font-size: 20px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        article {
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+
+            &:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            }
+        }
+
+        img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .cardContent {
+            padding: 20px;
+            border-radius: 0 0 12px 12px;
+            background: linear-gradient(135deg, #961E00 0%, #7A1800 100%);
+        }
+
+        .cardContent p {
+            font-size: 18px;
+            line-height: 1.4;
+            margin-block-end: 15px;
+            font-weight: 600;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .cardContent a {
+            font-size: 16px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            color: #FFD166;
+            text-decoration: none;
+
+            &:hover {
+                color: #FFEBB7;
+                transform: translateX(5px);
+            }
+
+            &::after {
+                content: "→";
+                margin-left: 8px;
+                transition: transform 0.3s ease;
+            }
+
+            &:hover::after {
+                transform: translateX(5px);
+            }
+        }
+    }
+
+    @media (max-width: 480px) {
+        article {
+            border-radius: 10px;
+        }
+
+        img {
+            height: 180px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        .cardContent {
+            padding: 16px;
+            border-radius: 0 0 10px 10px;
+        }
+
+        .cardContent p {
+            font-size: 16px;
+            line-height: 1.4;
+            margin-block-end: 12px;
+            -webkit-line-clamp: 3;
+        }
+
+        .cardContent a {
+            font-size: 15px;
+        }
+    }
+</style>

@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import MonumentsList from "../../../components/MonumentsList"
+
+export async function getStaticPaths() {
+    return [
+        {params: {category: "Прямоугольные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat1.png.webp"}},
+        {params: {category: "Памятники эконом класса", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat2.png.webp"}},
+        {params: {category: "Семейные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat4.png.webp"}},
+        {params: {category: "Фигурные памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2020/11/cat3.png.webp"}},
+        {params: {category: "Мусульманские памятники", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2021/04/pamyatnik2.jpg.webp"}},
+        {params: {category: "Карельский гранит", img: "https://memory72.ru/wp-content/webp-express/webp-images/uploads/2021/02/skol-2-1.jpg.webp"}},
+    ]
+}
+
+const {category} = Astro.params;
+---
+
+<BaseLayout>
+    <MonumentsList name={category} client:only="preact" />
+</BaseLayout>

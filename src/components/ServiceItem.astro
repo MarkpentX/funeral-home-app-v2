@@ -1,0 +1,6 @@
+---
+import CardWithModal from "./CardWithModal.jsx";
+const { title, picture } = Astro.props;
+---
+
+<CardWithModal client:load title={title} picture={picture} />

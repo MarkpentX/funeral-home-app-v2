@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+    <section>
+        <h1>Контакты</h1>
+
+        <div class="colorContainer">
+            <dl>
+                <dt>“Реквием в граните" в Липецк, Тамбов, Ярославль, Рязань, Калуга, Казань, Волгоград</dt>
+                <dd>
+                    <strong>Заказ оформляется онлайн</strong>
+                </dd>
+
+                <ul class="contacts-list">
+                    <li>
+                        <img src="/imgs/phone.svg" alt="Телефон">
+                        <a href="tel:+79137291914">+7 913 729 1914</a>
+                    </li>
+
+                    <li>
+                        <img src="/imgs/telegram.svg" alt="Telegram">
+                        <a href="https://t.me/requiemingranite">@requiemingranite</a>
+                    </li>
+
+                    <li>
+                        <img src="/imgs/max.png" alt="Max">
+                        <a href="https://max.ru/u/f9LHodD0cOKexN6-CDlBfv_GcheNdVknPoYNrsyLf-bOhl3zJ5CVDquXX7A">Max</a>
+                    </li>
+
+                    <li>
+                        <img src="/imgs/mail.svg" alt="Почта">
+                        <a href="mailto:requiemingranite@outlook.com">
+                            requiemingranite@outlook.com
+                        </a>
+                    </li>
+                </ul>
+            </dl>
+        </div>
+    </section>
+</BaseLayout>
+
+<style>
+    section{
+        max-width: 1400px;
+        /* Убрал 100vh, чтобы контент не обрезался, если его много */
+        min-height: 80vh;
+        margin-inline: auto;
+        padding-inline: 15px; /* Небольшой отступ по бокам для мобильных */
+    }
+
+    h1{
+        text-align: center;
+        color: #003C5A;
+        font-size: 2rem;
+        font-weight: 800;
+        line-height: 36px;
+        text-transform: uppercase;
+        font-family: 'Montserrat', sans-serif;
+        margin-block-start: 20px; /* Добавил отступ сверху */
+        margin-block-end: 20px;
+    }
+
+    .colorContainer{
+        background: #fff;
+        box-shadow: -1px 10px 30px 0px rgba(0, 0, 0, 0.1);
+        padding: 10px; /* Немного уменьшил основной контейнер для мобильных */
+    }
+
+    dl{
+        padding-inline-start: 300px;
+        padding-block: 50px;
+    }
+
+    dt{
+        gap: 3px;
+        display: flex;
+        justify-items: center;
+        color: #003C5A;
+        font-size: 1.25rem;
+        font-weight: 400;
+        margin-block-end: 8px;
+        font-family: 'Montserrat', sans-serif;
+        /* Убрал вложенность 'img' - этот синтаксис не стандартный CSS */
+    }
+
+    dt img{ /* Для чистого CSS */
+        width: 26px;
+        height: 26px;
+        margin-right: 5px; /* Добавил небольшой отступ, если изображение нужно в dt */
+    }
+
+    dd{
+        margin-inline-start: 0;
+        margin-block-end: 32px;
+    }
+
+    dd:first-of-type{
+        color: #ff0000;
+        font-family: 'Montserrat', sans-serif;
+        font-size: 1.25rem;
+        text-transform: uppercase;
+    }
+
+    /* Стили для списка контактов */
+    .contacts-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contacts-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .contacts-list img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .contacts-list a {
+        color: #000;
+        font-size: 1.25rem;
+        font-weight: 700;
+        font-family: 'Montserrat', sans-serif;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        word-break: break-all; /* Помогает длинным строкам (email) переноситься */
+    }
+
+    .contacts-list a:hover {
+        color: #026cb9;
+    }
+
+    /* --- АДАПТИВНОСТЬ (МЕДИА-ЗАПРОСЫ) --- */
+
+    /* Для экранов шириной до 768px (планшеты и телефоны) */
+    @media (max-width: 768px) {
+
+        h1 {
+            font-size: 1.75rem; /* Немного меньше заголовок */
+        }
+
+        /* Уменьшаем огромный отступ dl для мобильных */
+        dl {
+            padding-inline-start: 20px; /* Маленький отступ слева */
+            padding-block: 30px; /* Уменьшаем вертикальный отступ */
+        }
+
+        /* Уменьшаем размер текста dt и dd */
+        dt, dd:first-of-type, .contacts-list a {
+            font-size: 1.1rem;
+        }
+
+        .contacts-list {
+            gap: 15px; /* Чуть меньше расстояние между контактами */
+        }
+
+        /* Центрируем блок dt/dd/ul, если нужно */
+        /* display: block; */
+
+        /* Уменьшаем отступы для всего контейнера */
+        .colorContainer {
+            padding: 15px;
+        }
+
+        dd {
+            margin-block-end: 20px; /* Меньше отступ после dd */
+        }
+    }
+
+    /* Для очень маленьких экранов (смартфоны) */
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 1.5rem;
+        }
+
+        dl {
+            padding-inline-start: 10px;
+            padding-block: 20px;
+        }
+
+        dt, dd:first-of-type, .contacts-list a {
+            font-size: 1rem; /* Еще меньше текст */
+        }
+
+        .contacts-list img {
+            width: 20px;
+            height: 20px;
+        }
+    }
+</style>

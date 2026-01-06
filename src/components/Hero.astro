@@ -1,0 +1,189 @@
+<section class="hero-section">
+    <div class="container">
+        <article class="main-content">
+            <h1>Памятник из гранита от производителя</h1>
+            <p>Купить памятник онлайн — это выгодно, удобно <br> и безопасно! Теперь можно в рассрочку!</p>
+            <a href="tel:+79137291914" class="cta-button">Получите консультацию</a>
+        </article>
+
+        <div class="image-wrapper">
+            <img src="/imgs/main.png" alt="main-icon" class="main-img">
+
+            <div class="offers-container">
+                <div class="offer-card">
+                    <div class="offer-main">
+                        <span class="offer-title">ПРЕДОПЛАТА</span>
+                        <span class="offer-value">30%</span>
+                    </div>
+                    <div class="offer-sub">ОТ СУММЫ ЗАКАЗА</div>
+                </div>
+
+                <div class="offer-card highlight">
+                    <div class="offer-main">
+                        <span class="offer-title">ПРИ ПОЛНОЙ ПРЕДОПЛАТЕ СКИДКА</span>
+                        <span class="offer-value">-20%</span>
+                    </div>
+                    <div class="offer-sub">И ДОСТАВКА ЗА НАШ СЧЕТ!!</div>
+                </div>
+
+                <!--<div class="offer-footer">-->
+                <!--    НЕ ПЛАТИТЕ ПОЛНОСТЬЮ СРАЗУ!-->
+                <!--</div>-->
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .hero-section {
+        min-height: 550px;
+        margin: 0;
+        background-image: url("/imgs/background.jpg");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        font-family: 'Montserrat', sans-serif;
+    }
+
+    .container {
+        max-width: 1400px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-inline: auto;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background-color: #961e00;
+        border-radius: 15px;
+        padding: 40px;
+        color: #fff;
+    }
+
+    .main-content h1 {
+        font-size: 36px;
+        font-weight: 800;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .main-content p {
+        font-size: 18px;
+        margin-bottom: 30px;
+        line-height: 1.5;
+    }
+
+    .cta-button {
+        color: #961e00;
+        background: linear-gradient(180deg, #ffeb00 0, #ffd027 100%);
+        padding: 18px 35px;
+        font-size: 20px;
+        border-radius: 50px;
+        align-self: start;
+        text-decoration: none;
+        font-weight: 800;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: transform 0.2s;
+    }
+
+    .cta-button:hover {
+        transform: scale(1.05);
+    }
+
+    /* Стили для плашек (как на картинке) */
+    .image-wrapper {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .main-img {
+        max-width: 100%;
+        height: auto;
+    }
+
+    .offers-container {
+        position: absolute;
+        bottom: 20px;
+        right: 0;
+        width: 100%;
+        max-width: 450px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .offer-card {
+        background-color: #b52a00; /* Яркий красный */
+        color: white;
+        padding: 10px 20px;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.3);
+        border-left: 5px solid #ffeb00;
+    }
+
+    .offer-card.highlight {
+        background-color: #961e00;
+    }
+
+    .offer-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .offer-title {
+        font-size: 18px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+
+    .offer-value {
+        font-size: 50px; /* Огромные цифры */
+        font-weight: 900;
+        line-height: 1;
+        color: #ffeb00; /* Желтый для акцента */
+    }
+
+    .offer-sub {
+        font-size: 12px;
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-top: -5px;
+    }
+
+    .offer-footer {
+        background: white;
+        color: #961e00;
+        text-align: center;
+        padding: 5px;
+        font-weight: 800;
+        font-size: 14px;
+        text-transform: uppercase;
+    }
+
+    /* Адаптив */
+    @media (max-width: 992px) {
+        .container {
+            grid-template-columns: 1fr;
+        }
+        .offers-container {
+            position: static;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .main-content h1 { font-size: 24px; }
+        .offer-value { font-size: 40px; }
+    }
+</style>

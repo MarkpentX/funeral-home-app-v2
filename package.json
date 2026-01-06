@@ -1,0 +1,19 @@
+{
+  "name": "granit-pamyati-app",
+  "type": "module",
+  "version": "0.0.1",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/netlify": "^6.6.3",
+    "@astrojs/preact": "^4.1.3",
+    "astro": "^5.16.3",
+    "preact": "^10.28.0",
+    "preact-hooks": "^0.0.0-0.0.0",
+    "swiper": "^12.0.3"
+  }
+}

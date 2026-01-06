@@ -1,0 +1,130 @@
+.container {
+    background-color: #ebebeb;
+    border-radius: 8px;
+    padding: 10px;
+}
+
+.container summary {
+    font-size: 20px;
+    color: #003C5A;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.content {
+    padding: 14px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.image {
+    width: 160px;
+    height: 160px;
+    object-fit: contain;
+    border-radius: 6px;
+    background: white;
+}
+
+.options {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 6px 0;
+}
+
+.title {
+    flex: 1;
+    font-size: 16px;
+    color: #003C5A;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+}
+
+.price {
+    white-space: nowrap;
+    font-size: 16px;
+    color: #003C5A;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+}
+
+.addButton {
+    margin-top: 20px;
+    padding: 12px 24px;
+    font-size: 15px;
+    color: white;
+    background-color: #003c5a;
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.addButton:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+    .container summary {
+        font-size: 18px;
+        padding: 12px 15px;
+    }
+
+    .content {
+        padding: 15px;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .image {
+        width: 180px;
+        height: 180px;
+        margin-inline: auto;
+    }
+
+    .options {
+        margin-inline-start: 0;
+    }
+
+    .item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .title {
+        font-size: 15px;
+        margin-bottom: 5px;
+    }
+
+    .price {
+        font-size: 15px;
+        text-align: left;
+        width: 100%;
+        font-weight: 600;
+    }
+
+    .addButton {
+        width: 100%;
+        max-width: 300px;
+        margin: 20px auto 0;
+        display: block;
+        padding: 12px;
+        font-size: 15px;
+    }
+}

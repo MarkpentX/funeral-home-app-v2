@@ -1,0 +1,75 @@
+---
+import WhyUsItem from "./WhyUsItem.astro";
+const advantages = [
+{ title: 'Офисы в черте города', description: 'Удобно добираться общественным транспортом и на авто. Не нужно ехать далеко на кладбище' },
+{ title: 'Работаем по договору', description: 'Полное документальное сопровождение на всех этапах' },
+{ title: 'Прямые поставки из Карелии', description: 'Натуральный гранит и мрамор с лучших месторождений. Контроль качества до 1 мм' },
+{ title: '10 лет гарантии на камень', description: 'И на гравировку надписей и портретов' },
+{ title: 'Собственное производство', description: 'Большой штат мастеров, склад готовой продукции, отлаженные процессы' },
+{ title: '2 года гарантии на установку', description: 'Проверенная технология монтажа — один раз и навсегда' },
+{ title: 'Гибкая оплата', description: '100%, в 3 этапа или рассрочка 6–12 месяцев' },
+{ title: 'Бесплатное хранение', description: 'Готовые памятники хранятся на нашем складе до установки или самовывоза' },
+{ title: 'Заказ онлайн', description: 'Оформление заказа удалённо без посещения офиса' },
+{ title: 'Фото- и видеоотчёты', description: 'Отчитываемся на каждом ключевом этапе' },
+{ title: 'Проект захоронения', description: 'Разрабатываем индивидуальный проект под ваши пожелания' },
+{ title: 'Документы для военкомата', description: 'Помогаем с пакетом документов для компенсации (ветераны ВОВ и участники боевых действий)' }
+];
+---
+
+<section>
+    <h2>И ещё 12 преимуществ почему <br> выгодно заказать у нас</h2>
+
+    <ul>
+        {advantages.map(item => (
+            <WhyUsItem title={item.title} description={item.description}/>
+        ))}
+    </ul>
+</section>
+
+<style>
+    section{
+        display: flex;
+        flex-direction: column;
+        max-width: 1400px;
+        margin-inline: auto;
+        //row-gap: 40px;
+    }
+
+    h2{
+        color: #003C5A;
+        font-size: 40px;
+        text-align: center;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 600;
+        line-height: 1.29;
+    }
+
+    ul{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        list-style: none;
+        margin: 0;
+    }
+
+
+    @media (max-width: 768px) {
+        section {
+            padding: 20px;
+            row-gap: 15px; /* Уменьшил с 30px до 15px */
+        }
+
+        h2 {
+            font-size: 24px;
+            line-height: 1.3;
+            margin-bottom: 0; /* Можно добавить для еще меньшего отступа */
+        }
+
+        ul {
+            grid-template-columns: 1fr;
+            grid-template-rows: none;
+            padding: 0 !important;
+            gap: 20px;
+        }
+    }
+</style>

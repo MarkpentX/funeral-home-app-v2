@@ -1,0 +1,120 @@
+---
+import StagesWorkItem from "./StagesWorkItem.astro";
+import StagesFirst from "./StagesFirst.astro";
+const steps = [
+    {
+        number: 2,
+        title: "Консультация с менеджером",
+        description: "В ближайшее время с вами свяжется наш специалист, чтобы уточнить ваши пожелания, ответить на вопросы и подобрать подходящие варианты.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-1.2.png"
+    },
+    {
+        number: 3,
+        title: "Предварительный расчёт",
+        description: "После согласования понравившегося варианта менеджер делает полный расчёт с учётом всех выбранных работ.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-2.2.png"
+    },
+    {
+        number: 4,
+        title: "Заключаем договор",
+        description: "Выбираете удобный способ оплаты. В приложении к договору указывается весь перечень планируемых работ.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-3.png"
+    },
+    {
+        number: 5,
+        title: "Оплачиваете заказ",
+        description: "Вы вносите оплату любым удобным для вас способом: оплата 50/50% или беспроцентная рассрочка равными платежами на 6 месяцев.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-4.2.png"
+    },
+    {
+        number: 6,
+        title: "Начинаем изготовление",
+        description: "Готовим макет, согласовываем расположение элементов и запускам в производство.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-5.png"
+    },
+    {
+        number: 7,
+        title: "Памятник готов",
+        description: "Предоставляем фото и видео готового памятника перед отправкой в ваш город.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-6.png"
+    },
+    {
+        number: 8,
+        title: "Доставка",
+        description: "Подбираем логистическую компанию с выгодными условиями доставки памятника.",
+        img: "https://granit-pamyati.ru/local/templates/granit/app/img/step-7.2.png"
+    }
+];
+---
+
+<section>
+    <h2>Этапы работ по изготовлению памятника</h2>
+    <p>Посмотрите, как будет проходить легко и просто <br> ваш заказ </p>
+
+    <div>
+        <StagesFirst/>
+        {steps.map(item => (
+                <StagesWorkItem number={item.number} title={item.title} description={item.description} img={item.img}/>
+        ))}
+    </div>
+</section>
+
+<style>
+    section{
+        max-width: 1400px;
+        margin-inline: auto;
+    }
+
+    h2{
+        color: #003C5A;
+        font-size: 40px;
+        font-weight: 550;
+        font-family: 'Montserrat', sans-serif;
+        text-align: center;
+        margin-block-end: 20px;
+    }
+
+    p{
+        margin: 0;
+        color: #4e789f;
+        font-size: 24px;
+        font-family: 'Montserrat', sans-serif;
+        text-align: center;
+    }
+
+    div{
+        margin-block-start: 62px;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+        column-gap: 35px;
+        row-gap: 35px;
+        margin-block-end: 60px;
+    }
+
+    @media (max-width: 768px) {
+        section {
+            padding: 20px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin-block-end: 10px;
+        }
+
+        p {
+            font-size: 18px;
+            line-height: 1.4;
+        }
+
+        div {
+            margin-block-start: 30px;
+            margin-block-end: 30px;
+            grid-template-columns: 1fr;
+            grid-template-rows: none;
+            column-gap: 20px;
+            row-gap: 20px;
+        }
+    }
+
+</style>

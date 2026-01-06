@@ -1,0 +1,184 @@
+---
+import NavItem from "./NavItem.astro";
+const mainNavigation = [
+    {title: 'Каталог', link: '/monuments'},
+    {title: 'Наши работы', link: '/works'},
+    {title: 'Услуги', link: '/services'},
+    {title: 'Контакты', link: '/contacts'},
+    {title: 'Статьи', link: '/articles'},
+    {title: 'Отзывы', link: '/reviews'},
+    {title: 'О нас', link: '/about-us'}
+];
+
+---
+
+<!-- Navigation.astro обновлённый для мобильного бокового меню -->
+<nav class="nav-container">
+    <ul class="mobile-menu">
+        <li><a class="catalog" href="/monuments">Каталог</a></li>
+        <li>
+            <button class="menu-toggle" aria-expanded="false" aria-controls="sidebar-menu">
+                Меню
+            </button>
+        </li>
+    </ul>
+
+    <!-- Боковое меню (сайдбар) -->
+    <aside id="sidebar-menu" class="sidebar" aria-hidden="true">
+        <div class="sidebar-header">
+            <button class="close-btn" aria-label="Закрыть меню">×</button>
+        </div>
+        <ul class="sidebar-list">
+            {mainNavigation.map(item => (
+                    <li><a href={item.link} class="sidebar-link">{item.title}</a></li>
+            ))}
+        </ul>
+    </aside>
+
+    <!-- Оверлей -->
+    <div class="overlay" aria-hidden="true"></div>
+
+    <ul class="pcMenu">
+        {mainNavigation.map(item => (
+                <NavItem title={item.title} link={item.link}/>
+        ))}
+    </ul>
+</nav>
+
+<style>
+    .nav-container { grid-column: 1/-1; position: relative; }
+
+    .pcMenu {
+        display: flex;
+        justify-content: center;
+        gap: 45px;
+        background-color: #ebeff2;
+        padding-block: 20px;
+        border-radius: 14px;
+        margin: 0;
+        padding-inline: 0;
+        list-style: none;
+    }
+
+    .mobile-menu {
+        display: none;
+        justify-content: space-between;
+        padding-inline: 60px;
+        margin-inline: 20px;
+        background-color: #ebeff2;
+        padding-block: 20px;
+        border-radius: 14px;
+        list-style: none;
+    }
+
+    .catalog {
+        color: #d43d3d;
+        font: 700 0.85rem/1 'Montserrat', sans-serif;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+
+    .menu-toggle {
+        background: none;
+        border: none;
+        font: 700 0.85rem/1 'Montserrat', sans-serif;
+        color: #003c5a;
+        text-transform: uppercase;
+        cursor: pointer;
+    }
+
+    /* Сайдбар */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        background: #fff;
+        box-shadow: -4px 0 10px rgba(0,0,0,0.2);
+        transition: right 0.3s ease;
+        z-index: 1000;
+        overflow-y: auto;
+    }
+
+    .sidebar[aria-hidden="false"] {
+        right: 0;
+    }
+
+    .sidebar-header {
+        padding: 20px;
+        text-align: right;
+    }
+
+    .close-btn {
+        background: none;
+        border: none;
+        font-size: 2rem;
+        color: #003c5a;
+        cursor: pointer;
+    }
+
+    .sidebar-list {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+    }
+
+    .sidebar-link {
+        display: block;
+        padding: 15px 30px;
+        font: 700 1rem 'Montserrat', sans-serif;
+        color: #003c5a;
+        text-decoration: none;
+        border-bottom: 1px solid #ebeff2;
+    }
+
+    .sidebar-link:hover {
+        background: #ebeff2;
+    }
+
+    /* Оверлей */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s;
+        z-index: 999;
+    }
+
+    .overlay[aria-hidden="false"] {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    @media (max-width: 800px) {
+        .pcMenu { display: none; }
+        .mobile-menu { display: flex; }
+    }
+</style>
+
+<script>
+    const toggle = document.querySelector('.menu-toggle');
+    const closeBtn = document.querySelector('.close-btn');
+    const sidebar = document.getElementById('sidebar-menu');
+    const overlay = document.querySelector('.overlay');
+
+    const openMenu = () => {
+        sidebar.setAttribute('aria-hidden', 'false');
+        overlay.setAttribute('aria-hidden', 'false');
+        toggle.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeMenu = () => {
+        sidebar.setAttribute('aria-hidden', 'true');
+        overlay.setAttribute('aria-hidden', 'true');
+        toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+</script>

@@ -1,0 +1,20 @@
+/* src/components/CalloutButton.module.css */
+
+.call-to-action-button {
+    background-color: #961e00; /* Цвет кнопки с макета */
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    text-transform: uppercase;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+    font-size: 13px;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: 0 4px 6px rgba(150, 30, 0, 0.3);
+}
+
+.call-to-action-button:hover {
+    background-color: #b02a0a;
+}

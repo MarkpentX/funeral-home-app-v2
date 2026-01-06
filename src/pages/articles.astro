@@ -1,0 +1,111 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ArticleItem from "../components/ArticleItem.astro";
+
+const articles = [
+    {
+        title: "Памятники из мансуровского гранита. Виды и характеристики",
+        picture: "/imgs/article1.jpg",
+        name: "mansur-granite"
+    },
+    {
+        title: "Размеры ограды на могилу: стандарты, правила и примеры",
+        picture: "/imgs/article2.jpg",
+        name: "grave-fence-sizes"
+    },
+    {
+        title: "Лампада на могилу: символика, традиции и правильное использование",
+        picture: "/imgs/article3.jpg",
+        name: "grave-lamp"
+    },
+    {
+        title: "Из каких элементов состоит памятник",
+        picture: "/imgs/article4.jpg",
+        name: "monument-parts"
+    },
+    {
+        title: "Необычные красивые памятники на могилу",
+        picture: "/imgs/article5.jpg",
+        name: "beautiful-monuments"
+    },
+    {
+        title: "Современные памятники на могилу: виды, материалы, особенности выбора и рекомендации",
+        picture: "/imgs/article6.jpg",
+        name: "modern-monuments"
+    },
+    {
+        title: "Как делается макет мемориального комплекса",
+        picture: "/imgs/article7.jpg",
+        name: "memorial-layout"
+    },
+    {
+        title: "Могилы без памятника: как сохранить тепло воспоминаний",
+        picture: "/imgs/article8.jpeg",
+        name: "grave-without-monument"
+    }
+];
+
+---
+
+<BaseLayout>
+    <h1>Статьи</h1>
+
+    <section>
+        {articles.map(item =>(
+            <ArticleItem picture={item.picture} title={item.title} name={item.name}/>
+        ))}
+    </section>
+</BaseLayout>
+
+<style>
+    h1{
+        margin-block-start: 0;
+        margin-block-end: 20px;
+        font-size: 2rem;
+        color: #003C5A;
+        font-family: 'Montserrat', sans-serif;
+        font-weight: 750;
+        text-transform: uppercase;
+        max-width: 1400px;
+        margin-inline: auto;
+    }
+
+    section{
+        display: grid;
+        gap: 10px;
+        grid-template-columns: repeat(4, 1fr);
+        max-width: 1400px;
+        margin-inline: auto;
+        margin-block-end: 56px;
+    }
+
+    @media (max-width: 768px) {
+        h1 {
+            font-size: 1.5rem;
+            padding: 0 20px;
+            margin-block-end: 30px;
+            text-align: center;
+        }
+
+        section {
+            grid-template-columns: 1fr;
+            gap: 20px;
+            padding: 0 20px;
+            margin-block-end: 40px;
+        }
+    }
+
+    @media (max-width: 480px) {
+        h1 {
+            font-size: 1.3rem;
+            padding: 0 15px;
+            margin-block-end: 25px;
+        }
+
+        section {
+            gap: 15px;
+            padding: 0 15px;
+            margin-block-end: 30px;
+        }
+    }
+</style>
